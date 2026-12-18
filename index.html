@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KBD LIVE 2.0</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{text-align:center;padding:20px}
+.logo{font-size:30px;font-weight:bold;color:#e8b94c}
+.subtitle{color:#9eabc0}
+.card{
+ background:#10243e;
+ border:1px solid #263c59;
+ border-radius:14px;
+ padding:20px;
+ margin:15px 0;
+}
+h2{font-size:19px}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:9px;
+ background:#e8b94c;
+ color:#071426;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:10px;
+}
+.status{color:#ffcc55}
+footer{text-align:center;color:#8090a8;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KBD LIVE 2.0</div>
+<p class="subtitle">Professional Kabaddi Live Streaming</p>
+</header>
+
+<div class="card">
+<h2>YouTube Connection</h2>
+<p>Connect your YouTube Channel</p>
+<button onclick="connectYouTube()">CONNECT YOUTUBE</button>
+<p class="status" id="connection">Not Connected</p>
+</div>
+
+<div class="card">
+<h2>Live Streaming</h2>
+<p>Control your Kabaddi Live Stream</p>
+<button onclick="alert('YouTube integration pending')">START LIVE</button>
+<button onclick="alert('YouTube integration pending')">STOP LIVE</button>
+<p class="status">Live Status: OFFLINE</p>
+</div>
+
+<footer>
+KBD LIVE × KBDStars
+<p>© 2026 KBD LIVE</p>
+</footer>
+
+<script>
+function connectYouTube(){
+ alert("YouTube OAuth integration will be added in the next step.");
+}
+</script>
+
+</body>
+</html>
