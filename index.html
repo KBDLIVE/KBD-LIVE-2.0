@@ -81,6 +81,10 @@ CONNECT YOUTUBE
 
   <button id="startLive">
     START LIVE
+   stopLive.onclick = () => {
+  streamStatus.textContent = "STREAM STATUS: OFFLINE";
+  liveStatus.textContent = "Live Control Stopped";
+};
   </button>
   <button id="stopLive" style="margin-top:10px;background:#555;">
   STOP LIVE
