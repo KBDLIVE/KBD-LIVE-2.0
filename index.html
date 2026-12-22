@@ -82,6 +82,13 @@ CONNECT YOUTUBE
   <button id="startLive">
     START LIVE
   </button>
+  <button id="stopLive" style="margin-top:10px;background:#555;">
+  STOP LIVE
+</button>
+
+<p id="streamStatus" class="status">
+  STREAM STATUS: OFFLINE
+</p>
 
   <p id="liveStatus">Live Status: Offline</p>
  </div>
@@ -113,6 +120,18 @@ const YOUTUBE_CLIENT_ID = "503772243387-u1hvuc2ttlkhblso126jjaf2sjujs3qs.apps.go
 
 const youtubeStatus = document.getElementById("youtubeStatus");
  const startLive = document.getElementById("startLive");
+ const stopLive = document.getElementById("stopLive");
+const streamStatus = document.getElementById("streamStatus");
+
+startLive.onclick = () => {
+  streamStatus.textContent = "STREAM STATUS: LIVE (TEST MODE)";
+  liveStatus.textContent = "Live Control Started";
+};
+
+stopLive.onclick = () => {
+  streamStatus.textContent = "STREAM STATUS: OFFLINE";
+  liveStatus.textContent = "Live Control Stopped";
+};
  const cameraPreview = document.getElementById("cameraPreview");
 const cameraStart = document.getElementById("cameraStart");
 const cameraStatus = document.getElementById("cameraStatus");
