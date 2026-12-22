@@ -81,10 +81,7 @@ CONNECT YOUTUBE
 
   <button id="startLive">
     START LIVE
-   stopLive.onclick = () => {
-  streamStatus.textContent = "STREAM STATUS: OFFLINE";
-  liveStatus.textContent = "Live Control Stopped";
-};
+   
   </button>
   <button id="stopLive" style="margin-top:10px;background:#555;">
   STOP LIVE
@@ -204,6 +201,10 @@ cameraStart.onclick = async () => {
   }
 };
 const liveStatus = document.getElementById("liveStatus");
+ startLive.onclick = () => {
+  streamStatus.textContent = "STREAM STATUS: LIVE (TEST MODE)";
+  liveStatus.textContent = "Live Control Started";
+};
 const youtubeInfo = document.getElementById("youtubeInfo");
 const youtubeConnect = document.getElementById("youtubeConnect");
 
