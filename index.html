@@ -88,6 +88,12 @@ const provider = new GoogleAuthProvider();
 const YOUTUBE_CLIENT_ID = "503772243387-u1hvuc2ttlkhblso126jjaf2sjujs3qs.apps.googleusercontent.com";
 
 const youtubeStatus = document.getElementById("youtubeStatus");
+ const startLive = document.getElementById("startLive");
+const liveStatus = document.getElementById("liveStatus");
+
+startLive.onclick = () => {
+  liveStatus.textContent = "Live setup coming soon...";
+};
 const youtubeInfo = document.getElementById("youtubeInfo");
 const youtubeConnect = document.getElementById("youtubeConnect");
 
