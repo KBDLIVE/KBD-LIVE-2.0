@@ -115,6 +115,32 @@ const cameraStart = document.getElementById("cameraStart");
 const cameraStatus = document.getElementById("cameraStatus");
 
 let cameraStream = null;
+ let currentCamera = "user";
+
+const switchCamera = document.getElementById("switchCamera");
+
+switchCamera.onclick = async () => {
+  try {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+    }
+
+    currentCamera =
+      currentCamera === "user" ? "environment" : "user";
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: currentCamera },
+      audio: true
+    });
+
+    cameraPreview.srcObject = cameraStream;
+    cameraStatus.textContent =
+      currentCamera === "user" ? "Front Camera ON" : "Back Camera ON";
+
+  } catch (error) {
+    cameraStatus.textContent = error.message;
+  }
+};
 
 cameraStart.onclick = async () => {
   try {
