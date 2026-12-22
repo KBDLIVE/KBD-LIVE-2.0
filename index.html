@@ -118,6 +118,28 @@ const cameraStart = document.getElementById("cameraStart");
 const cameraStatus = document.getElementById("cameraStatus");
 
 let cameraStream = null;
+ const micToggle = document.getElementById("micToggle");
+let micOn = true;
+
+micToggle.onclick = () => {
+  if (!cameraStream) {
+    cameraStatus.textContent = "First open camera";
+    return;
+  }
+
+  const audioTrack = cameraStream.getAudioTracks()[0];
+
+  if (!audioTrack) {
+    cameraStatus.textContent = "Microphone not available";
+    return;
+  }
+
+  micOn = !micOn;
+  audioTrack.enabled = micOn;
+
+  micToggle.textContent = micOn ? "MIC OFF" : "MIC ON";
+  cameraStatus.textContent = micOn ? "Microphone ON" : "Microphone OFF";
+};
  let currentCamera = "user";
 
 const switchCamera = document.getElementById("switchCamera");
