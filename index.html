@@ -27,6 +27,8 @@ color:white;border:0;border-radius:8px;font-weight:bold}
 <main>
 <div class="card">
 <h2>Creator Login</h2>
+ <img id="profilePhoto"
+style="width:75px;height:75px;border-radius:50%;display:none;object-fit:cover;">
 <p id="status" class="status">Please Login with Google</p>
 <button id="login">LOGIN WITH GOOGLE</button>
 <button id="logout" style="display:none">LOGOUT</button>
@@ -68,7 +70,7 @@ const provider = new GoogleAuthProvider();
 const loginBtn = document.getElementById("login");
 const logoutBtn = document.getElementById("logout");
 const statusText = document.getElementById("status");
-
+ const profilePhoto = document.getElementById("profilePhoto");
 loginBtn.onclick = async () => {
  try {
   await signInWithPopup(auth, provider);
@@ -83,11 +85,14 @@ logoutBtn.onclick = async () => {
 
 onAuthStateChanged(auth, user => {
  if(user) {
+  profilePhoto.src = user.photoURL || "";
+profilePhoto.style.display = user.photoURL ? "block" : "none";
   statusText.textContent = "Welcome, " + user.displayName +
   " (" + user.email + ")";
   loginBtn.style.display = "none";
   logoutBtn.style.display = "block";
  } else {
+  profilePhoto.style.display = "none";
   statusText.textContent = "Please Login with Google";
   loginBtn.style.display = "block";
   logoutBtn.style.display = "none";
