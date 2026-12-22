@@ -73,7 +73,57 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
+// YouTube OAuth Configuration
+const YOUTUBE_CLIENT_ID = "503772243387-u1hvuc2ttlkhblso126jjaf2sjujs3qs.apps.googleusercontent.com";
 
+const youtubeStatus = document.getElementById("youtubeStatus");
+const youtubeInfo = document.getElementById("youtubeInfo");
+const youtubeConnect = document.getElementById("youtubeConnect");
+
+const youtubeTokenClient = google.accounts.oauth2.initTokenClient({
+  client_id: YOUTUBE_CLIENT_ID,
+  scope: "https://www.googleapis.com/auth/youtube",
+  callback: async (tokenResponse) => {
+    if (tokenResponse.error) {
+      youtubeStatus.textContent = "YouTube connection failed";
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+        {
+          headers: {
+            Authorization: "Bearer " + tokenResponse.access_token
+          }
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error?.message || "YouTube API error");
+      }
+
+      if (data.items && data.items.length > 0) {
+        const channel = data.items[0];
+
+        youtubeStatus.textContent = "YouTube Channel Connected!";
+        youtubeInfo.innerHTML =
+          "<h3>" + channel.snippet.title + "</h3>" +
+          "<p>Channel ID: " + channel.id + "</p>";
+      } else {
+        youtubeStatus.textContent = "No YouTube Channel Found";
+      }
+    } catch (error) {
+      youtubeStatus.textContent = error.message;
+    }
+  }
+});
+
+youtubeConnect.onclick = () => {
+  youtubeTokenClient.requestAccessToken();
+};
 const loginBtn = document.getElementById("login");
 const logoutBtn = document.getElementById("logout");
 const statusText = document.getElementById("status");
