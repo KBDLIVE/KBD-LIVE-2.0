@@ -27,6 +27,24 @@ color:white;border:0;border-radius:8px;font-weight:bold}
 
 <main>
 <div class="card">
+ <div class="card">
+  <h2>Camera Studio</h2>
+
+  <video id="cameraPreview"
+    autoplay
+    playsinline
+    muted
+    style="width:100%;border-radius:10px;background:#000;">
+  </video>
+
+  <button id="cameraStart">
+    OPEN CAMERA
+  </button>
+
+  <p id="cameraStatus" class="status">
+    Camera is OFF
+  </p>
+ </div>
 <h2>Creator Login</h2>
  <img id="profilePhoto"
 style="width:75px;height:75px;border-radius:50%;display:none;object-fit:cover;">
@@ -89,6 +107,25 @@ const YOUTUBE_CLIENT_ID = "503772243387-u1hvuc2ttlkhblso126jjaf2sjujs3qs.apps.go
 
 const youtubeStatus = document.getElementById("youtubeStatus");
  const startLive = document.getElementById("startLive");
+ const cameraPreview = document.getElementById("cameraPreview");
+const cameraStart = document.getElementById("cameraStart");
+const cameraStatus = document.getElementById("cameraStatus");
+
+let cameraStream = null;
+
+cameraStart.onclick = async () => {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true
+    });
+
+    cameraPreview.srcObject = cameraStream;
+    cameraStatus.textContent = "Camera & Microphone ON";
+  } catch (error) {
+    cameraStatus.textContent = error.message;
+  }
+};
 const liveStatus = document.getElementById("liveStatus");
 
 startLive.onclick = () => {
