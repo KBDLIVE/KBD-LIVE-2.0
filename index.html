@@ -5,69 +5,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KBD LIVE 2.0</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#151515;
- padding:20px;
- border-bottom:2px solid #e50914;
-}
-.logo{font-size:26px;font-weight:bold}
-.logo span{color:#e50914}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:22px;background:#151515;border-bottom:2px solid red}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:red}
 main{padding:20px}
-.card{
- background:#191919;
- border:1px solid #333;
- border-radius:12px;
- padding:20px;
- margin-bottom:18px;
-}
-h2{font-size:20px}
-button{
- background:#e50914;
- color:white;
- border:0;
- border-radius:8px;
- padding:13px 20px;
- font-weight:bold;
- width:100%;
- margin-top:10px;
-}
+.card{background:#191919;border:1px solid #333;
+border-radius:12px;padding:20px;margin-bottom:18px}
+button{width:100%;padding:14px;background:#e50914;
+color:white;border:0;border-radius:8px;font-weight:bold}
 .status{color:#aaa}
-footer{text-align:center;color:#777;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">KBD <span>LIVE</span> 2.0</div>
- <p>Professional Kabaddi Live Streaming</p>
+<div class="logo">KBD <span>LIVE</span> 2.0</div>
+<p>Professional Kabaddi Live Streaming</p>
 </header>
+
 <main>
- <div class="card">
-  <h2>Welcome to KBD LIVE</h2>
-  <p class="status">Your Kabaddi Streaming Platform</p>
-  <button>Google Login</button>
- </div>
- <div class="card">
-  <h2>YouTube Channel</h2>
-  <p class="status">Connect your YouTube channel</p>
-  <button>Connect YouTube</button>
- </div>
- <div class="card">
-  <h2>Live Streaming</h2>
-  <p class="status">Camera and microphone streaming setup</p>
-  <button>Start Live</button>
- </div>
- <div class="card">
-  <h2>Live History</h2>
-  <p class="status">Your previous live streams will appear here.</p>
- </div>
+<div class="card">
+<h2>Creator Login</h2>
+<p id="status" class="status">Please Login with Google</p>
+<button id="login">LOGIN WITH GOOGLE</button>
+<button id="logout" style="display:none">LOGOUT</button>
+</div>
+
+<div class="card">
+<h2>YouTube Channel</h2>
+<p class="status">Connect your YouTube channel – Coming Next</p>
+</div>
+
+<div class="card">
+<h2>Live Streaming</h2>
+<p class="status">Camera and microphone setup – Coming Next</p>
+</div>
 </main>
-<footer>KBD LIVE × KBDStars</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getAuth, GoogleAuthProvider, signInWithPopup,
+ onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDdsiGRXBGOFxBF8PJDwWZ3duoMJAntMlA",
+ authDomain: "kbd-live-2.firebaseapp.com",
+ projectId: "kbd-live-2",
+ storageBucket: "kbd-live-2.firebasestorage.app",
+ messagingSenderId: "730227302789",
+ appId: "1:730227302789:web:06b2408ba5f6d67de764ec"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.getElementById("login");
+const logoutBtn = document.getElementById("logout");
+const statusText = document.getElementById("status");
+
+loginBtn.onclick = async () => {
+ try {
+  await signInWithPopup(auth, provider);
+ } catch(error) {
+  alert(error.message);
+ }
+};
+
+logoutBtn.onclick = async () => {
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth, user => {
+ if(user) {
+  statusText.textContent = "Welcome, " + user.displayName +
+  " (" + user.email + ")";
+  loginBtn.style.display = "none";
+  logoutBtn.style.display = "block";
+ } else {
+  statusText.textContent = "Please Login with Google";
+  loginBtn.style.display = "block";
+  logoutBtn.style.display = "none";
+ }
+});
+</script>
 </body>
 </html>
