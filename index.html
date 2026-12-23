@@ -65,6 +65,9 @@ style="width:75px;height:75px;border-radius:50%;display:none;object-fit:cover;">
 Connect your YouTube channel
 </p>
 <button id="youtubeConnect">
+ <button id="createBroadcast">
+  CREATE YOUTUBE LIVE
+ </button>
 CONNECT YOUTUBE
 </button>
 <div id="youtubeInfo"></div>
@@ -207,7 +210,7 @@ const liveStatus = document.getElementById("liveStatus");
 };
 const youtubeInfo = document.getElementById("youtubeInfo");
 const youtubeConnect = document.getElementById("youtubeConnect");
-
+let youtubeAccessToken = null;
 const youtubeTokenClient = google.accounts.oauth2.initTokenClient({
   client_id: YOUTUBE_CLIENT_ID,
   scope: "https://www.googleapis.com/auth/youtube",
@@ -216,7 +219,7 @@ const youtubeTokenClient = google.accounts.oauth2.initTokenClient({
       youtubeStatus.textContent = "YouTube connection failed";
       return;
     }
-
+youtubeAccessToken = tokenResponse.access_token;
     try {
       const response = await fetch(
         "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
@@ -251,6 +254,117 @@ const youtubeTokenClient = google.accounts.oauth2.initTokenClient({
 
 youtubeConnect.onclick = () => {
   youtubeTokenClient.requestAccessToken();
+};
+ async function createYouTubeBroadcast(accessToken) {
+  const response = await fetch(
+    "https://www.googleapis.com/youtube/v3/liveBroadcasts?part=snippet,status,contentDetails",
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + accessToken,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        snippet: {
+          title: "KBD LIVE - Kabaddi Match",
+          scheduledStartTime: new Date(Date.now() + 60000).toISOString()
+        },
+        status: {
+          privacyStatus: "public"
+        },
+        contentDetails: {
+          enableAutoStart: true,
+          enableAutoStop: true
+        }
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error?.message || "Broadcast creation failed");
+  }
+
+  return data;
+ }
+ async function createYouTubeStream(accessToken) {
+  const response = await fetch(
+    "https://www.googleapis.com/youtube/v3/liveStreams?part=snippet,cdn,status",
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + accessToken,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        snippet: {
+          title: "KBD LIVE - Mobile Camera Stream"
+        },
+        cdn: {
+          ingestionType: "rtmp",
+          resolution: "720p",
+          frameRate: "30fps"
+        }
+      })
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error?.message || "Stream creation failed");
+  }
+
+  return data;
+ }
+ async function bindYouTubeStream(accessToken, broadcastId, streamId) {
+  const response = await fetch(
+    "https://www.googleapis.com/youtube/v3/liveBroadcasts/bind?id=" +
+    broadcastId +
+    "&part=id,contentDetails&streamId=" +
+    streamId,
+    {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + accessToken
+      }
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error?.message || "Stream binding failed");
+  }
+
+  return data;
+ }
+ const createBroadcastBtn = document.getElementById("createBroadcast");
+
+createBroadcastBtn.onclick = async () => {
+  try {
+    if (!youtubeAccessToken) {
+      alert("First connect your YouTube channel");
+      return;
+    }
+
+    youtubeStatus.textContent = "Creating YouTube Live...";
+
+    const broadcast = await createYouTubeBroadcast(youtubeAccessToken);
+
+    const stream = await createYouTubeStream(youtubeAccessToken);
+
+    await bindYouTubeStream(
+      youtubeAccessToken,
+      broadcast.id,
+      stream.id
+    );
+
+    youtubeStatus.textContent = "YouTube Broadcast and Stream Connected!";
+  } catch (error) {
+    youtubeStatus.textContent = "Error: " + error.message;
+  }
 };
 const loginBtn = document.getElementById("login");
 const logoutBtn = document.getElementById("logout");
