@@ -362,6 +362,8 @@ createBroadcastBtn.onclick = async () => {
 
     const broadcast = await createYouTubeBroadcast(youtubeAccessToken);
 console.log("YouTube Stream Created:", stream);
+   console.log("RTMP URL:", stream.cdn.ingestionInfo.ingestionAddress);
+console.log("Stream Key Available:", !!stream.cdn.ingestionInfo.streamName);
     const stream = await createYouTubeStream(youtubeAccessToken);
 
     await bindYouTubeStream(
