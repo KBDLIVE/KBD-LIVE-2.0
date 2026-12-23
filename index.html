@@ -74,8 +74,17 @@ CONNECT YOUTUBE
 </div>
 
 <div class="card">
-<h2>Live Streaming</h2>
-<p class="status">Camera and microphone setup – Coming Next</p>
+  <h2>Live Streaming Studio</h2>
+
+  <p id="streamingInfo" class="status">
+    Camera and Microphone Ready
+  </p>
+
+  <p>Connect your YouTube Channel to prepare for Live.</p>
+
+  <p id="streamingStatus">
+    Streaming Status: Waiting
+  </p>
 </div>
  <div class="card">
   <h2>Creator Dashboard</h2>
@@ -352,7 +361,7 @@ createBroadcastBtn.onclick = async () => {
     youtubeStatus.textContent = "Creating YouTube Live...";
 
     const broadcast = await createYouTubeBroadcast(youtubeAccessToken);
-
+console.log("YouTube Stream Created:", stream);
     const stream = await createYouTubeStream(youtubeAccessToken);
 
     await bindYouTubeStream(
