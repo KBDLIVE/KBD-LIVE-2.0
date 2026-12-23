@@ -373,6 +373,8 @@ console.log("Stream Key Available:", !!stream.cdn.ingestionInfo.streamName);
     );
 
     youtubeStatus.textContent = "YouTube Broadcast and Stream Connected!";
+   youtubeInfo.textContent =
+  "RTMP Server: " + stream.cdn.ingestionInfo.ingestionAddress;
   } catch (error) {
     youtubeStatus.textContent = "Error: " + error.message;
   }
