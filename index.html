@@ -37,15 +37,16 @@ color:white;border:0;border-radius:8px;font-weight:bold}
     style="width:100%;border-radius:10px;background:#000;">
   </video>
 
-  <button id="cameraStart">
-    OPEN CAMERA
-   <button id="switchCamera" style="margin-top:10px;">
+<button id="cameraStart">OPEN CAMERA</button>
+
+<button id="switchCamera" style="margin-top:10px;">
   SWITCH CAMERA
-    <button id="micToggle" style="margin-top:10px;">
+</button>
+
+<button id="micToggle" style="margin-top:10px;">
   MIC OFF
-    </button>
-   </button>
-  </button>
+</button>
+
 
   <p id="cameraStatus" class="status">
     Camera is OFF
@@ -213,10 +214,6 @@ cameraStart.onclick = async () => {
   }
 };
 const liveStatus = document.getElementById("liveStatus");
- startLive.onclick = () => {
-  streamStatus.textContent = "STREAM STATUS: LIVE (TEST MODE)";
-  liveStatus.textContent = "Live Control Started";
-};
 const youtubeInfo = document.getElementById("youtubeInfo");
 const youtubeConnect = document.getElementById("youtubeConnect");
 let youtubeAccessToken = null;
@@ -351,6 +348,8 @@ youtubeConnect.onclick = () => {
  }
  const createBroadcastBtn = document.getElementById("createBroadcast");
 
+const createBroadcastBtn = document.getElementById("createBroadcast");
+
 createBroadcastBtn.onclick = async () => {
   try {
     if (!youtubeAccessToken) {
@@ -361,10 +360,10 @@ createBroadcastBtn.onclick = async () => {
     youtubeStatus.textContent = "Creating YouTube Live...";
 
     const broadcast = await createYouTubeBroadcast(youtubeAccessToken);
-console.log("YouTube Stream Created:", stream);
-   console.log("RTMP URL:", stream.cdn.ingestionInfo.ingestionAddress);
-console.log("Stream Key Available:", !!stream.cdn.ingestionInfo.streamName);
+
     const stream = await createYouTubeStream(youtubeAccessToken);
+
+    console.log("YouTube Stream Created:", stream);
 
     await bindYouTubeStream(
       youtubeAccessToken,
@@ -372,23 +371,16 @@ console.log("Stream Key Available:", !!stream.cdn.ingestionInfo.streamName);
       stream.id
     );
 
-    youtubeStatus.textContent = "YouTube Broadcast and Stream Connected!";
-   youtubeInfo.textContent =
-  "RTMP Server: " + stream.cdn.ingestionInfo.ingestionAddress;
+    youtubeStatus.textContent =
+      "YouTube Broadcast and Stream Connected!";
+
+    youtubeInfo.textContent =
+      "RTMP Server: " +
+      stream.cdn.ingestionInfo.ingestionAddress;
+
   } catch (error) {
     youtubeStatus.textContent = "Error: " + error.message;
   }
-};
-const loginBtn = document.getElementById("login");
-const logoutBtn = document.getElementById("logout");
-const statusText = document.getElementById("status");
- const profilePhoto = document.getElementById("profilePhoto");
-loginBtn.onclick = async () => {
- try {
-  await signInWithPopup(auth, provider);
- } catch(error) {
-  alert(error.message);
- }
 };
 
 logoutBtn.onclick = async () => {
